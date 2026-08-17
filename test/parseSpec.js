@@ -26,6 +26,7 @@ describe('parse.js', () => {
   const testUrlDataFormat2 = 'ruu.vi/#' + dataBufferFormat2.toString('base64');
   const testUrlDataFormat4 = ('ruu.vi/#' + dataBufferFormat4.toString('base64')).slice(0, 17);
   const dataFormat5 = [0x05, 0x12, 0xFC, 0x53, 0x94, 0xC3, 0x7C, 0x00, 0x04, 0xFF, 0xFC, 0x04, 0x0C, 0xAC, 0x36, 0x42, 0x00, 0xCD, 0xCB, 0xB8, 0x33, 0x4C, 0x88, 0x01];
+  const dataFormat6 = [0x06, 0x17, 0x0C, 0x56, 0x68, 0xC7, 0x9E, 0x00, 0x70, 0x00, 0xC9, 0x05, 0x01, 0xD9, 0x00, 0xCD, 0x00, 0x4C, 0x88, 0x4F];
 
   it('should return error if not a ruuviTag url', done => {
     const result = parser.parseUrl('https://bad.url.com/#foo');
@@ -158,6 +159,58 @@ describe('parse.js', () => {
 
     it('should parse MAC address', () => {
       expect(result.mac).toBe('CB:B8:33:4C:88:01');
+    });
+  });
+
+  describe('parsing data format 6', () => {
+    const result = parser.parseManufacturerData(Buffer.from([0x99, 0x04].concat(dataFormat6)));
+
+    it("shouldn't return error", () => {
+      expect(result instanceof Error).toBeFalsy();
+    });
+
+    it('should parse temperature value', () => {
+      expect(result.temperature).toBe(29.5);
+    });
+
+    it('should parse humidity value', () => {
+      expect(result.humidity).toBeCloseTo(55.3);
+    });
+
+    it('should parse pressure value', () => {
+      expect(result.pressure).toBe(101102);
+    });
+
+    it('should parse pm25 value', () => {
+      expect(result.pm25).toBeCloseTo(11.2);
+    });
+
+    it('should parse co2 value', () => {
+      expect(result.co2).toBe(201);
+    });
+
+    it('should parse voc value', () => {
+      expect(result.voc).toBe(10);
+    });
+
+    it('should parse nox value', () => {
+      expect(result.nox).toBe(2);
+    });
+
+    it('should parse luminosity value', () => {
+      expect(result.luminosity).toBeCloseTo(13026.67, 1);
+    });
+
+    it('should parse measurementSequenceNumber', () => {
+      expect(result.measurementSequenceNumber).toBe(205);
+    });
+
+    it('should parse calibrationInProgress', () => {
+      expect(result.calibrationInProgress).toBe(false);
+    });
+
+    it('should parse MAC address', () => {
+      expect(result.mac).toBe('4C:88:4F');
     });
   });
 });

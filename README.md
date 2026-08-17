@@ -77,8 +77,14 @@ following properties (depending on data format):
 * ```accelerationZ```
 * ```txPower``` -- in data format 5
 * ```movementCounter``` -- in data format 5
-* ```measurementSequenceNumber``` -- in data format 5
-* ```mac``` -- in data format 5
+* ```measurementSequenceNumber``` -- in data formats 5 and 6
+* ```mac``` -- in data formats 5 and 6
+* ```pm25``` -- in data format 6
+* ```co2``` -- in data format 6
+* ```voc``` -- in data format 6
+* ```nox``` -- in data format 6
+* ```luminosity``` -- in data format 6
+* ```calibrationInProgress``` -- in data format 6
 
 See [data formats](https://github.com/ruuvi/ruuvi-sensor-protocols) for
 info about RuuviTag sensor values.
